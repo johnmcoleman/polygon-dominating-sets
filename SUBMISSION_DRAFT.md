@@ -41,6 +41,9 @@ vertices on the starting ray. Cross-checked by variable elimination on the signe
 pairwise model  sum_{S,T} (-1)^|T| prod_{uv in E} [not(t_u s_v)][not(t_v s_u)]
 modulo several 62-bit primes. Source in work/.
 
-## Pending
-a(11), a(12) of both sequences are being computed (see NOTEBOOK.md, "Long-run queue").
-These will have only the symmetry congruence as an independent check.
+## A347480(11) (weaker verification)
+a(11) = 1429188759386981372733506139941618214254499143608127172948250593850439741030923315734663631654950
+Method 1 only; passes a(11) == 8 (mod 11) and a(11) even. No second program.
+
+## Not computed
+A300529(11) and a(12) of both sequences (each about a day of 16-core time).

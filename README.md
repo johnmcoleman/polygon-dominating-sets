@@ -35,6 +35,17 @@ Terms in the OEIS as of 2026-11-16 are marked "known"; the rest are new.
 | 9 | 135 | 127122812445017255670206773047466222123 | 2773576274509432974802491946402927554739 |
 | 10 | 171 | 4445417218586525760827112474487874053620425707538 | 119283874191819442231697481474634239320305447119279 |
 
+**A347480(11)**, also with weaker verification (341 vertices, 97 digits):
+
+    1429188759386981372733506139941618214254499143608127172948250593850439741030923315734663631654950
+
+Computed by method 1 only (2^17 conditioning masks in 1024 resumable chunks, roughly
+400 CPU-hours). Method 2 cannot reach n = 11, so there is no second program behind
+this term. What supports it: the same code and plan generator give the verified
+n <= 10 terms; the value passes both symmetry congruences, which were computed and
+written down before the run finished (rotation: 8 mod 11; mirror: even), a test a
+wrong value passes about 1 time in 22; and the chunk sums were re-added separately.
+
 One further term, with weaker verification (one counting method plus congruences;
 see below): **[A292356](https://oeis.org/A292356)(10) = 1272369852811691513**, the
 number of maximal independent vertex sets for n = 10. The OEIS has n = 3..9.
@@ -97,6 +108,6 @@ python3 gen_models.py maxindep 9 10  # A292356 by the generic method
 ## Limits
 
 - Method 1 costs roughly 2^37 state-visits at n=10 and 2^47 at n=11 and n=12.
-  Method 2 cannot reach n >= 11, so terms beyond n=10 would rest on method 1 plus
-  the congruence only.
+  Method 2 cannot reach n >= 11, so A347480(11) rests on method 1 plus the
+  congruences only. A300529(11) and n=12 were not computed.
 - `pathdp*.c` do not handle isolated vertices (irrelevant here: minimum degree is 2).

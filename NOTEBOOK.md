@@ -203,3 +203,18 @@ plain dictionary DP over a left-to-right sweep (selected and dominated flags per
 vertex, no inclusion-exclusion). I read it and ran it unchanged for n=3..8 (about a
 minute). It reproduces A347480(7), A347480(8) and A300529(8), and the published terms.
 It is pure Python, so n >= 9 is out of its reach. n=11 is still at 753/1024 chunks.
+
+### 2026-12-04: A347480(11)
+The last window (16 processes, 23:58 to 06:50) finished the remaining 271 chunks.
+
+    a(11) = 1429188759386981372733506139941618214254499143608127172948250593850439741030923315734663631654950
+
+- 97 digits; N = 341. Total cost about 400 CPU-hours over five windows.
+- Predictions written down on 11-16 and 11-19, before the result existed: 8 (mod 11) and
+  even. Result: 8 (mod 11), even. **Both pass** (a wrong value passes about 1 in 22).
+- Re-added the 1024 chunk values from `res_n11a.jsonl` in a separate script: all ranges
+  present, contiguous, no conflicting duplicates, sum equals the reported value.
+- Plausibility: log2(a(n)/2^N)/N is -0.059, -0.050, -0.062, -0.055 for n=7..10 and
+  -0.063 here, so the size is in line with the earlier terms.
+- Status: one program, one plan. Weaker than n <= 10, and labelled so in the README.
+  A second plan would cost another ~400 CPU-hours; not run.
