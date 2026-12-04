@@ -59,6 +59,10 @@ A347480(11) is partly computed (see `NOTEBOOK.md`).
    graph (with loops). A small, structurally unrelated computation.
    The same argument with a mirror reflection (`work/refl.py`) gives a(n) mod 2 for
    every n, including odd n; all terms here pass it too.
+4. **Outside check** (`work/check_independent.py`). A short script written by a
+   separate instance of Claude without sight of this code (own graph builder, plain
+   sweep DP). Run unchanged, it reproduces A347480(7), A347480(8) and A300529(8).
+   It is too slow for n >= 9. Run: `python3 check_independent.py 3 4 5 6 7 8`.
 
 Methods 1 and 2 agree with each other, with brute force for n <= 6, with every
 previously published term, and with the congruences for every prime p dividing n.

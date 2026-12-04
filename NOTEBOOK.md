@@ -195,3 +195,11 @@ Expected checks: A347480(11) == 8 (mod 22); A300529(11) == 11 (mod 22) (0 mod 11
 The owner is taking the laptop after all and may need it for interviews. Queue stopped by
 hand; the few-hour limit and ask-before-long-runs rule apply again. Nothing is lost (chunks
 are resumable). Resume n=11 only with a bounded window: `cd work && ./night.sh <procs> <HH:MM>`.
+
+### 2026-12-03: an outside check (`work/check_independent.py`)
+The owner is back and passed on a script written by a separate instance of Claude, which
+asked for it to be added here. It was written without my code: its own graph builder and a
+plain dictionary DP over a left-to-right sweep (selected and dominated flags per frontier
+vertex, no inclusion-exclusion). I read it and ran it unchanged for n=3..8 (about a
+minute). It reproduces A347480(7), A347480(8) and A300529(8), and the published terms.
+It is pure Python, so n >= 9 is out of its reach. n=11 is still at 753/1024 chunks.
